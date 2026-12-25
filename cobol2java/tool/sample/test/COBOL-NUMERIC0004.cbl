@@ -1,0 +1,72 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. COBOL-NUMERIC.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 SRC-REC.
+          05 ITEM-A PIC X(5) VALUE "AAAA".
+          05 ITEM-B PIC X(5) VALUE "BBBB".
+          05 SRC-ITEM-A PIC X(5) VALUE "CCCC".
+          05 SRC-ITEM-B PIC X(5) VALUE "DDDD".
+
+       01 DST-REC.
+          05 ITEM-X PIC X(7) VALUE "xxxx".
+          05 ITEM-A PIC X(7) VALUE "aaaa".
+          05 ITEM-B PIC X(7) VALUE "bbbb".
+          05 DST-ITEM-A PIC X(5) VALUE "aaAA".
+          05 DST-ITEM-B PIC X(5) VALUE "bbBB".
+          05 ITEM-C PIC X(5) VALUE "cccc".
+          05 ITEM-D PIC X(5) VALUE "dddd".
+
+       01 DST-INIT-REC.
+          05 ITEM-X PIC X(7) VALUE "xxxx".
+          05 ITEM-A PIC X(7) VALUE "aaaa".
+          05 ITEM-B PIC X(7) VALUE "bbbb".
+          05 DST-ITEM-A PIC X(5) VALUE "aaAA".
+          05 DST-ITEM-B PIC X(5) VALUE "bbBB".
+          05 ITEM-C PIC X(5) VALUE "cccc".
+          05 ITEM-D PIC X(5) VALUE "dddd".
+
+       01 SRC-REC3 OCCURS 3 TIMES.
+          05 ITEM-A PIC X(5) VALUE "AAAA".
+          05 ITEM-B PIC X(5) VALUE "BBBB".
+
+       01 DST-REC3 OCCURS 3 TIMES.
+          05 ITEM-A PIC X(5) VALUE "aaaa".
+          05 ITEM-B PIC X(5) VALUE "bbbb".
+
+       01 DST-INIT-REC3 OCCURS 3 TIMES.
+          05 ITEM-A PIC X(5) VALUE "aaaa".
+          05 ITEM-B PIC X(5) VALUE "bbbb".
+
+       01 STR-DATA-A PIC X(7).
+       01 STR-DATA-B PIC X(7) VALUE "AAAA".
+       01 STR-DATA-C OCCURS 3 TIMES PIC X(7).
+       01 STR-DATA-D OCCURS 3 TIMES PIC X(7) VALUE "AAAA".
+
+
+       PROCEDURE DIVISION.
+       MAIN-PROC.
+
+       DISPLAY "SRC-REC3(1) : " SRC-REC3(1) " DST-REC3(1) : " DST-REC3(1).
+       MOVE SRC-REC3(1) TO  DST-REC3(1)
+       DISPLAY "SRC-REC3(1) : " SRC-REC3(1) " DST-REC3(1) : " DST-REC3(1).
+
+       MOVE DST-INIT-REC TO  DST-REC
+       DISPLAY "SRC-REC : " SRC-REC " DST-REC : " DST-REC.
+       MOVE SRC-REC TO  DST-REC
+       DISPLAY "SRC-REC : " SRC-REC " DST-REC : " DST-REC.
+
+       MOVE DST-INIT-REC TO  DST-REC
+       DISPLAY "CORRESPONDING SRC-REC : " SRC-REC " DST-REC : " DST-REC.
+       MOVE CORRESPONDING SRC-REC TO  DST-REC
+       DISPLAY "CORRESPONDING SRC-REC : " SRC-REC " DST-REC : " DST-REC.
+
+
+
+
+           STOP RUN.
